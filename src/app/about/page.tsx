@@ -1,6 +1,7 @@
-import AboutSectionOne from "@/components/About/AboutSectionOne";
-import AboutSectionTwo from "@/components/About/AboutSectionTwo";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import Contact from "@/components/Contact";
+import CellToCloud from "@/components/Home/CellToCloud";
+import WhyCellai from "@/components/Home/WhyCellai";
 
 import { Metadata } from "next";
 
@@ -55,8 +56,9 @@ const AboutPage = () => {
         pageName="About Us"
         description="We are a team of passionate engineers dedicated to transforming battery technology through cutting-edge algorithms and digital twin innovation. Our solutions unlock new levels of performance, safety, and longevity for electric vehicles, energy storage systems, and more."
       />
-      {/* <AboutSectionOne /> */}
-      {/* <AboutSectionTwo /> */}
+      <CellToCloud />
+      <WhyCellai />
+      <Contact />
     </>
   );
 };

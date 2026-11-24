@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap')
-layer(base);
-
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
@@ -123,8 +120,137 @@ layer(base);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
   body {
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-inter), "Inter", sans-serif;
+  }
+
+  ::selection {
+    background: rgb(77 109 232 / 0.22);
+  }
+}
+
+/* ---------- Cell AI design system ---------- */
+@theme {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), "Space Grotesk", ui-sans-serif, system-ui,
+    sans-serif;
+
+  --color-ink: #0a1035;
+  --color-ink-soft: #3b4668;
+  --color-brand: #4d6de8;
+  --color-brand-deep: #2e49c4;
+  --color-brand-soft: #94a9ff;
+  --color-mint: #14c8a0;
+  --color-surface: #f4f7ff;
+  --color-night: #060b24;
+  --color-night-2: #0d1538;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-flow: flow 1.2s linear infinite;
+  --animate-shimmer: shimmer 3.5s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(2.3);
+      opacity: 0;
+    }
+  }
+  @keyframes aurora {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(6%, 8%, 0) scale(1.18);
+    }
+  }
+  @keyframes flow {
+    to {
+      background-position: 24px 0;
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+@utility wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(77 109 232 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(77 109 232 / 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(148 169 255 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 169 255 / 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(95deg, #4d6de8 0%, #6f8cff 45%, #14c8a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility dash-flow {
+  background-image: linear-gradient(
+    90deg,
+    currentColor 50%,
+    transparent 50%
+  );
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  animation: flow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

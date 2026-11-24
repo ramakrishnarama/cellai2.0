@@ -1,14 +1,18 @@
-import AboutSectionOne from "@/components/About/AboutSectionOne";
-import AboutSectionTwo from "@/components/About/AboutSectionTwo";
-import Blog from "@/components/Blog";
-import Brands from "@/components/Brands";
 import ScrollUp from "@/components/Common/ScrollUp";
 import Contact from "@/components/Contact";
 import Features from "@/components/Features";
 import Hero from "@/components/Hero";
-import Pricing from "@/components/Pricing";
-import Testimonials from "@/components/Testimonials";
-import Video from "@/components/Video";
+import Analytics from "@/components/Home/Analytics";
+import AiBms from "@/components/Home/AiBms";
+import CaseStudies from "@/components/Home/CaseStudies";
+import DigitalTwin from "@/components/Home/DigitalTwin";
+import IotAws from "@/components/Home/IotAws";
+import MobileApps from "@/components/Home/MobileApps";
+import ProcessDelivery from "@/components/Home/ProcessDelivery";
+import Solutions from "@/components/Home/Solutions";
+import TechMarquee from "@/components/Home/TechMarquee";
+import WhyCellai from "@/components/Home/WhyCellai";
+import Partners from "@/components/Video";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -55,20 +59,23 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function Home() {
   return (
     <>
       <ScrollUp />
       <Hero />
+      <TechMarquee />
+      <Solutions />
       <Features />
-      <AboutSectionOne />
-      <Video />
-      {/* <Brands /> */}
-      <AboutSectionTwo />
-      {/* <Testimonials />
-      <Pricing />
-      <Blog /> */}
+      <AiBms />
+      <DigitalTwin />
+      <Analytics />
+      <MobileApps />
+      <IotAws />
+      <ProcessDelivery />
+      <CaseStudies />
+      <WhyCellai />
+      <Partners />
       <Contact />
     </>
   );

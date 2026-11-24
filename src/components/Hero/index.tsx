@@ -1,192 +1,83 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
+import { ArrowRight, Layers } from "lucide-react";
 import Link from "next/link";
+import HeroVisual from "./HeroVisual";
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } },
+};
 
 const Hero = () => {
   return (
     <section
       id="home"
-      className="relative z-10 overflow-hidden bg-white pb-16 pt-[140px] md:pb-[140px] md:pt-[180px] xl:pb-[160px] xl:pt-[200px] 2xl:pb-[180px] 2xl:pt-[220px]"
+      className="relative isolate overflow-hidden bg-linear-to-b from-[#EEF2FF] via-white to-white pb-12 pt-28 lg:pb-16 lg:pt-36"
     >
-      <div className="container relative">
-        <div className="-mx-4 flex flex-wrap">
-          <div className="w-full px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="mx-auto max-w-[850px] text-center"
+      {/* background layers */}
+      <div className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
+      <div className="absolute -left-40 top-0 -z-10 h-[520px] w-[520px] animate-aurora rounded-full bg-brand/25 blur-[120px]" />
+      <div className="absolute -right-32 top-24 -z-10 h-[460px] w-[460px] animate-aurora rounded-full bg-mint/20 blur-[120px] [animation-delay:-6s]" />
+
+      <div className="wrap">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <motion.div variants={container} initial="hidden" animate="show">
+            <motion.span
+              variants={item}
+              className="inline-flex items-center gap-2.5 rounded-full border border-brand/20 bg-white/80 py-1.5 pl-2 pr-4 text-[13px] font-semibold text-brand shadow-sm backdrop-blur"
             >
-              {/* Headline */}
-              <h1 className="mb-6 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-[#1E2A78] dark:text-white">
-                Powering the Future of{" "}
-                <span className="bg-gradient-to-r from-[#4D6DE8] to-[#94A9FF] bg-clip-text text-transparent">
-                  Battery Intelligence
-                </span>
-              </h1>
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand text-white">
+                <Layers className="h-3.5 w-3.5" />
+              </span>
+              Battery Intelligence · Digital Twins · Connected Software
+            </motion.span>
 
-              {/* Paragraph */}
-              <p className="mb-12 text-lg sm:text-xl md:text-2xl text-[#374151] dark:text-gray-300 leading-relaxed max-w-[800px] mx-auto">
-                We are a deep-tech startup revolutionizing battery intelligence
-                with advanced modeling, estimation, and digital twin
-                technologies. From real-time SOC/SOH estimation to lifetime
-                prediction, we bring precision and reliability to battery
-                management systems (BMS) across electric vehicles, energy
-                storage, and beyond.
-              </p>
+            <motion.h1
+              variants={item}
+              className="mt-7 font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-6xl"
+            >
+              Powering the Future of <span className="text-gradient">Battery Intelligence</span>
+            </motion.h1>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-                <Link
-                  href="#solutions"
-                  className="rounded-xl bg-gradient-to-r from-[#4D6DE8] to-[#94A9FF] text-white px-10 py-4 text-lg font-semibold shadow-[0_6px_25px_rgba(77,109,232,0.4)] hover:scale-105 transition-transform duration-300"
-                >
-                  Explore Solutions
-                </Link>
-                <Link
-                  href="#partners"
-                  className="rounded-xl border border-[#4D6DE8] text-[#4D6DE8] px-10 py-4 text-lg font-semibold hover:bg-[#4D6DE8]/10 hover:scale-105 transition-all duration-300"
-                >
-                  Partner With Us
-                </Link>
-              </div>
+            <motion.p
+              variants={item}
+              className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft"
+            >
+              We are a deep-tech startup revolutionizing battery intelligence with advanced
+              modeling, estimation, and digital twin technologies. From real-time SOC/SOH
+              estimation to lifetime prediction, we bring precision and reliability to battery
+              management systems (BMS) across electric vehicles, energy storage, and beyond.
+            </motion.p>
+
+            <motion.div variants={item} className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                href="#solutions"
+                className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand to-brand-deep px-8 py-4 text-base font-semibold text-white shadow-[0_12px_35px_rgba(77,109,232,0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_45px_rgba(77,109,232,0.55)]"
+              >
+                Explore Solutions
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="#partners"
+                className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/70 px-8 py-4 text-base font-semibold text-ink backdrop-blur transition hover:border-brand hover:text-brand"
+              >
+                Partner With Us
+              </Link>
             </motion.div>
-          </div>
+          </motion.div>
+
+          <HeroVisual />
         </div>
-      </div>
-
-      {/* Keep your SVG background EXACTLY as it is */}
-      <div className="absolute right-0 top-0 z-[-1] opacity-30 lg:opacity-100">
-        <svg
-          width="450"
-          height="556"
-          viewBox="0 0 450 556"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle cx="277" cy="63" r="225" fill="url(#paint0_linear_25:217)" />
-          <circle cx="17.9997" cy="182" r="18" fill="url(#paint1_radial_25:217)" />
-          <circle cx="76.9997" cy="288" r="34" fill="url(#paint2_radial_25:217)" />
-          <circle
-            cx="325.486"
-            cy="302.87"
-            r="180"
-            transform="rotate(-37.6852 325.486 302.87)"
-            fill="url(#paint3_linear_25:217)"
-          />
-          <circle
-            opacity="0.8"
-            cx="184.521"
-            cy="315.521"
-            r="132.862"
-            transform="rotate(114.874 184.521 315.521)"
-            stroke="url(#paint4_linear_25:217)"
-          />
-          <circle
-            opacity="0.8"
-            cx="356"
-            cy="290"
-            r="179.5"
-            transform="rotate(-30 356 290)"
-            stroke="url(#paint5_linear_25:217)"
-          />
-          <circle
-            opacity="0.8"
-            cx="191.659"
-            cy="302.659"
-            r="133.362"
-            transform="rotate(133.319 191.659 302.659)"
-            fill="url(#paint6_linear_25:217)"
-          />
-          <defs>
-            <linearGradient
-              id="paint0_linear_25:217"
-              x1="-54.5003"
-              y1="-178"
-              x2="222"
-              y2="288"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#4D6DE8" />
-              <stop offset="1" stopColor="#4D6DE8" stopOpacity="0" />
-            </linearGradient>
-            <radialGradient
-              id="paint1_radial_25:217"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(17.9997 182) rotate(90) scale(18)"
-            >
-              <stop offset="0.145833" stopColor="#4D6DE8" stopOpacity="0" />
-              <stop offset="1" stopColor="#4D6DE8" stopOpacity="0.08" />
-            </radialGradient>
-            <radialGradient
-              id="paint2_radial_25:217"
-              cx="0"
-              cy="0"
-              r="1"
-              gradientUnits="userSpaceOnUse"
-              gradientTransform="translate(76.9997 288) rotate(90) scale(34)"
-            >
-              <stop offset="0.145833" stopColor="#4D6DE8" stopOpacity="0" />
-              <stop offset="1" stopColor="#4D6DE8" stopOpacity="0.08" />
-            </radialGradient>
-            <linearGradient
-              id="paint3_linear_25:217"
-              x1="226.775"
-              y1="-66.1548"
-              x2="292.157"
-              y2="351.421"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#4D6DE8" />
-              <stop offset="1" stopColor="#4D6DE8" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient
-              id="paint4_linear_25:217"
-              x1="184.521"
-              y1="182.159"
-              x2="184.521"
-              y2="448.882"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#4D6DE8" />
-              <stop offset="1" stopColor="white" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient
-              id="paint5_linear_25:217"
-              x1="356"
-              y1="110"
-              x2="356"
-              y2="470"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#4D6DE8" />
-              <stop offset="1" stopColor="white" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient
-              id="paint6_linear_25:217"
-              x1="118.524"
-              y1="29.2497"
-              x2="166.965"
-              y2="338.63"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#4D6DE8" />
-              <stop offset="1" stopColor="#4D6DE8" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      {/* Bottom SVG stays same */}
-      <div className="absolute bottom-0 left-0 z-[-1] opacity-30 lg:opacity-100">
-        {/* ...keep your second SVG unchanged */}
       </div>
     </section>
   );
 };
 
 export default Hero;
+

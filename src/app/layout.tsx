@@ -1,12 +1,17 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "../styles/index.css";
 import { Providers } from "./providers";
 import type { Metadata } from "next";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const grotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-grotesk",
+  display: "swap",
+});
 
 // ✅ Global SEO Metadata
 export const metadata: Metadata = {
@@ -59,10 +64,12 @@ export default function RootLayout({
 }) {
   return (
     <html suppressHydrationWarning lang="en">
-      <body className={`bg-[#FCFCFC] dark:bg-black ${inter.className}`}>
+      <body
+        className={`${inter.variable} ${grotesk.variable} bg-white font-sans text-ink antialiased`}
+      >
         <Providers>
           <Header />
-          {children}
+          <main>{children}</main>
           <Footer />
           <ScrollToTop />
         </Providers>

@@ -1,73 +1,90 @@
-"use client";
-
-import { motion } from "framer-motion";
+﻿import { ArrowRight, Globe, Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import Reveal from "../ui/Reveal";
 
 const Contact = () => {
   return (
-    <section
-      id="contact"
-      className="relative py-24 bg-white overflow-hidden"
-    >
-      {/* Subtle blue lighting background */}
-      <div className="absolute top-[-100px] left-[-100px] w-[400px] h-[400px] bg-[#94A9FF]/25 blur-3xl rounded-full"></div>
-      <div className="absolute bottom-[-120px] right-[-100px] w-[350px] h-[350px] bg-[#4D6DE8]/15 blur-3xl rounded-full"></div>
+    <section id="contact" className="relative bg-white px-3 py-16 sm:px-5 lg:py-24">
+      <Reveal>
+        <div className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[2rem] bg-night px-6 py-12 text-center text-white sm:px-12 lg:py-16">
+          <div className="absolute inset-0 -z-10 bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+          <div className="absolute -left-24 -top-24 -z-10 h-[420px] w-[420px] animate-aurora rounded-full bg-brand/45 blur-[110px]" />
+          <div className="absolute -bottom-32 -right-20 -z-10 h-[380px] w-[380px] animate-aurora rounded-full bg-mint/25 blur-[110px] [animation-delay:-7s]" />
 
-      <div className="relative container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl bg-white border border-[#E6EAFF] rounded-3xl shadow-[0_8px_25px_rgba(77,109,232,0.12)] hover:shadow-[0_12px_35px_rgba(77,109,232,0.18)] p-10 sm:p-14 transition-all duration-300"
-        >
-          {/* Title */}
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1E2A78] mb-6 text-center">
-            Contact Us
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">
+            <span className="h-1.5 w-1.5 rounded-full bg-mint" /> Contact Us
+          </span>
+          <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            Let&apos;s Build <span className="text-gradient">Together</span>
           </h2>
-
-          {/* Paragraph */}
-          <p className="text-lg md:text-xl text-[#374151] leading-relaxed text-center mb-10">
-            <strong>We’d love to hear from you!</strong>  
-            Whether you’re an EV OEM, battery pack developer,  
-            energy storage integrator, or investor — let’s explore how we can collaborate  
-            to shape the future of battery intelligence.
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            <strong className="font-semibold text-white">We&apos;d love to hear from you!</strong>{" "}
+            Whether you&apos;re an EV OEM, battery pack developer, energy storage integrator, or
+            investor — or need mobile and IoT software to match — let&apos;s explore how we can
+            collaborate to shape the future of battery intelligence.
           </p>
 
-          {/* Email highlight box */}
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 bg-gradient-to-r from-[#4D6DE8] to-[#94A9FF] text-white py-6 px-8 rounded-2xl shadow-[0_5px_20px_rgba(77,109,232,0.3)]"
-          >
-            <p className="text-lg md:text-xl font-medium text-center sm:text-left">
-              📧 Connect with us at
-            </p>
-            <Link
-              href="mailto:tech@cellai.in"
-              className="text-lg md:text-xl font-semibold underline underline-offset-4 hover:text-[#E6EAFF] transition"
-            >
-              tech@cellai.in
-            </Link>
-          </motion.div>
+          <div className="mx-auto mt-8 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
+            <ContactCard icon={<Mail className="h-5 w-5" />} label="Email">
+              <a href="mailto:tech@cellai.in" className="hover:text-brand-soft">
+                tech@cellai.in
+              </a>
+            </ContactCard>
+            <ContactCard icon={<Globe className="h-5 w-5" />} label="Website">
+              <a href="https://www.cellai.in/" className="hover:text-brand-soft">
+                www.cellai.in
+              </a>
+            </ContactCard>
+            <ContactCard icon={<Phone className="h-5 w-5" />} label="Phone">
+              <a href="tel:+919980755835" className="block hover:text-brand-soft">
+                +91 99807 55835
+              </a>
+              <a href="tel:+919731095791" className="block hover:text-brand-soft">
+                +91 97310 95791
+              </a>
+            </ContactCard>
+          </div>
 
-          {/* Optional CTA Buttons */}
-          <div className="flex flex-wrap justify-center gap-4 mt-10">
-            <Link
-              href="#partners"
-              className="rounded-xl border border-[#4D6DE8] text-[#4D6DE8] px-8 py-3 text-lg font-medium hover:bg-[#4D6DE8] hover:text-white transition-all duration-300 shadow-sm hover:shadow-md"
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="mailto:tech@cellai.in"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-semibold text-ink transition hover:-translate-y-0.5 hover:bg-brand-soft"
             >
-              Become a Partner
-            </Link>
+              Email Us
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </a>
             <Link
-              href="#solutions"
-              className="rounded-xl bg-[#4D6DE8] text-white px-8 py-3 text-lg font-medium hover:bg-[#3b5cdc] transition-all duration-300 shadow-sm hover:shadow-md"
+              href="/#solutions"
+              className="rounded-full border border-white/25 px-8 py-4 font-semibold text-white transition hover:border-white hover:bg-white/10"
             >
               Explore Solutions
             </Link>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 };
 
+function ContactCard({
+  icon,
+  label,
+  children,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5 backdrop-blur">
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-mint">
+        {icon}
+      </span>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
+      <div className="mt-1 text-[15px] font-semibold text-white">{children}</div>
+    </div>
+  );
+}
+
 export default Contact;
+
